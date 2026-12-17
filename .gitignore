@@ -16,3 +16,4 @@ node_modules/
 .vscode/
 # gerado no build da Vercel; mantenha index local só se quiser preview offline
 # public/index.html é versionado para deploy sem Python no cold start falhar
+.env*

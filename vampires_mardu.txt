@@ -17,8 +17,8 @@
 1 Dedicated Commons
 1 Drana, Liberator of Malakir
 1 Edgar Markov
-1 Edgar, Charmed Groom // Edgar Markov's Coffin
 1 Edgar's Awakening
+1 Edgar, Charmed Groom // Edgar Markov's Coffin
 1 Elspeth, Storm Slayer
 1 Emeritus of Woe // Demonic Tutor
 1 Exotic Orchard

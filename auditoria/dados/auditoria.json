@@ -4111,6 +4111,31 @@
      "commander": false
     },
     {
+     "name": "Sheoldred's Edict",
+     "class": "Muito importante",
+     "function": "Remoção",
+     "roles": [
+      "remocao"
+     ],
+     "analysis": "Modos flexíveis.",
+     "rec": "Manter",
+     "alt": null,
+     "manaCost": "{1}{B}",
+     "cmc": 2.0,
+     "typeLine": "Instant",
+     "type": "Instantânea",
+     "oracle": "Choose one —\n• Each opponent sacrifices a nontoken creature of their choice.\n• Each opponent sacrifices a creature token of their choice.\n• Each opponent sacrifices a planeswalker of their choice.",
+     "colorIdentity": [
+      "B"
+     ],
+     "image": "https://cards.scryfall.io/normal/front/a/9/a9225cc3-90f0-448f-a8d9-7c6c2796d077.jpg?1783918041",
+     "scryfall": "https://scryfall.com/card/one/108/sheoldreds-edict?utm_source=api",
+     "legal": "legal",
+     "gameChanger": false,
+     "qty": 1,
+     "commander": false
+    },
+    {
      "name": "Sheoldred, the Apocalypse",
      "class": "Essencial",
      "function": "Punição / vida",
@@ -4131,31 +4156,6 @@
      ],
      "image": "https://cards.scryfall.io/normal/front/d/6/d67be074-cdd4-41d9-ac89-0a0456c4e4b2.jpg?1783921327",
      "scryfall": "https://scryfall.com/card/dmu/107/sheoldred-the-apocalypse?utm_source=api",
-     "legal": "legal",
-     "gameChanger": false,
-     "qty": 1,
-     "commander": false
-    },
-    {
-     "name": "Sheoldred's Edict",
-     "class": "Muito importante",
-     "function": "Remoção",
-     "roles": [
-      "remocao"
-     ],
-     "analysis": "Modos flexíveis.",
-     "rec": "Manter",
-     "alt": null,
-     "manaCost": "{1}{B}",
-     "cmc": 2.0,
-     "typeLine": "Instant",
-     "type": "Instantânea",
-     "oracle": "Choose one —\n• Each opponent sacrifices a nontoken creature of their choice.\n• Each opponent sacrifices a creature token of their choice.\n• Each opponent sacrifices a planeswalker of their choice.",
-     "colorIdentity": [
-      "B"
-     ],
-     "image": "https://cards.scryfall.io/normal/front/a/9/a9225cc3-90f0-448f-a8d9-7c6c2796d077.jpg?1783918041",
-     "scryfall": "https://scryfall.com/card/one/108/sheoldreds-edict?utm_source=api",
      "legal": "legal",
      "gameChanger": false,
      "qty": 1,
@@ -12118,6 +12118,31 @@
      "commander": true
     },
     {
+     "name": "Edgar's Awakening",
+     "class": "Situacional",
+     "function": "Reanimação",
+     "roles": [
+      "recursao"
+     ],
+     "analysis": "Reanima, e se descartada recupera uma criatura.",
+     "rec": "Manter",
+     "alt": null,
+     "manaCost": "{3}{B}{B}",
+     "cmc": 5.0,
+     "typeLine": "Sorcery",
+     "type": "Feitiço",
+     "oracle": "Return target creature card from your graveyard to the battlefield.\nWhen you discard this card, you may pay {B}. When you do, return target creature card from your graveyard to your hand.",
+     "colorIdentity": [
+      "B"
+     ],
+     "image": "https://cards.scryfall.io/normal/front/b/2/b2ff8b0a-f424-4a8d-a682-848bf1f3b07b.jpg?1783908145",
+     "scryfall": "https://scryfall.com/card/inr/108/edgars-awakening?utm_source=api",
+     "legal": "legal",
+     "gameChanger": false,
+     "qty": 1,
+     "commander": false
+    },
+    {
      "name": "Edgar, Charmed Groom // Edgar Markov's Coffin",
      "class": "Muito importante",
      "function": "Lorde resiliente",
@@ -12139,31 +12164,6 @@
      ],
      "image": "https://cards.scryfall.io/normal/front/6/3/63ba8eef-b834-4031-b0a1-0f8505d53813.jpg?1783924799",
      "scryfall": "https://scryfall.com/card/vow/236/edgar-charmed-groom-edgar-markovs-coffin?utm_source=api",
-     "legal": "legal",
-     "gameChanger": false,
-     "qty": 1,
-     "commander": false
-    },
-    {
-     "name": "Edgar's Awakening",
-     "class": "Situacional",
-     "function": "Reanimação",
-     "roles": [
-      "recursao"
-     ],
-     "analysis": "Reanima, e se descartada recupera uma criatura.",
-     "rec": "Manter",
-     "alt": null,
-     "manaCost": "{3}{B}{B}",
-     "cmc": 5.0,
-     "typeLine": "Sorcery",
-     "type": "Feitiço",
-     "oracle": "Return target creature card from your graveyard to the battlefield.\nWhen you discard this card, you may pay {B}. When you do, return target creature card from your graveyard to your hand.",
-     "colorIdentity": [
-      "B"
-     ],
-     "image": "https://cards.scryfall.io/normal/front/b/2/b2ff8b0a-f424-4a8d-a682-848bf1f3b07b.jpg?1783908145",
-     "scryfall": "https://scryfall.com/card/inr/108/edgars-awakening?utm_source=api",
      "legal": "legal",
      "gameChanger": false,
      "qty": 1,
