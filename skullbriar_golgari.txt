@@ -1,0 +1,75 @@
+1 Acolyte of Affliction
+1 Aetheric Amplifier
+1 Alien Symbiosis
+1 Arcane Signet
+1 Armorcraft Judge
+1 Assassin's Trophy
+1 Ba Sing Se
+1 Bear Umbra
+1 Biogenic Upgrade
+1 Bloodline Culling
+1 Blooming Marsh
+1 Break Under Pressure
+1 Budding Insurgent
+1 Careful Cultivation
+1 Claim the Kingdom
+1 Cloak of the Bat
+1 Crystal Grotto
+1 Cursed Wombat
+1 Dark Confidant
+1 Darksteel Plate
+1 Deadly Cover-Up
+1 Deathcap Glade
+1 Dormant Grove // Gnarled Grovestrider
+1 Dreg Mangler
+1 Eternal Witness
+1 Evolution Sage
+1 Evolving Wilds
+1 Feed the Swarm
+1 Feral Deathgorger // Dusk Sight
+1 Ferocity of the Hunt
+1 Foggy Bottom Swamp
+10 Forest
+1 Formidable Commons
+1 Gardenize
+1 Go for the Throat
+1 Golgari Signet
+1 Guardian Augmenter
+1 Hardened Scales
+1 Heritage Reclamation
+1 Hydra's Growth
+1 Indomitable Might
+1 Infernal Grasp
+1 Jungle Hollow
+1 Kami of Whispered Hopes
+1 Lich's Relic
+1 Livewire Lash
+1 Llanowar Elves
+1 Managorger Hydra
+1 Night's Whisper
+1 Ozolith, the Shattered Spire
+1 Phyrexian Arena
+1 Qarsi Revenant
+1 Rampant Growth
+1 Rancor
+1 Roamer's Routine
+1 Ruthless Technomancer
+1 Sarkhan's Resolve
+1 Shadowspear
+1 Skullbriar, the Walking Grave
+1 Snake Umbra
+1 Sol Ring
+1 Stalwart Successor
+1 Stensian Sanguinist // Exsanguinate
+18 Swamp
+1 Swiftfoot Boots
+1 Synchronized Charge
+1 Syphon Mind
+1 The Ozolith
+1 Triumph of the Hordes
+1 Unnatural Growth
+1 Unspeakable Symbol
+1 Vernal Fen
+1 Whispersilk Cloak
+1 Wildwood Scourge
+1 Worthy Cost

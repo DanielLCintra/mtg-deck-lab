@@ -1,0 +1,80 @@
+1 Aetherflux Reservoir
+1 Ajani's Anguish
+1 Akroma's Will
+1 Anje, Maid of Dishonor
+1 Arcane Signet
+1 Blasphemous Act
+1 Blood Artist
+1 Bloodline Keeper // Lord of Lineage
+1 Bloodthirsty Adversary
+1 Bloodthirsty Conqueror
+1 Bolas's Citadel
+1 Captivating Vampire
+1 Castle Ardenvale
+1 Chandra, Torch of Defiance
+1 Command Tower
+1 Cordial Vampire
+1 Dedicated Commons
+1 Drana, Liberator of Malakir
+1 Edgar Markov
+1 Edgar, Charmed Groom // Edgar Markov's Coffin
+1 Edgar's Awakening
+1 Elspeth, Storm Slayer
+1 Emeritus of Woe // Demonic Tutor
+1 Exotic Orchard
+1 Exquisite Blood
+1 Exsanguinate
+1 Falkenrath Noble
+1 Foreboding Ruins
+1 Infernal Grasp
+1 Jet Medallion
+1 Kamber, the Plunderer
+1 Legion Lieutenant
+1 Malakir Bloodwitch
+1 Marauding Blight-Priest
+1 Markov Baron
+1 Mirage Mesa
+1 Morlun, Devourer of Spiders
+4 Mountain
+1 Myriad Landscape
+1 Nomad Outpost
+1 Ocelot Pride
+1 Olivia Voldaren
+1 Olivia, Crimson Bride
+1 Orzhov Signet
+1 Path of Ancestry
+3 Plains
+1 Rakdos Charm
+1 Rakdos Signet
+1 Read the Bones
+1 Rise of the Dark Realms
+1 Rite of Oblivion
+1 Sangromancer
+1 Scheming Silvertongue // Sign in Blood
+1 Slaughter Specialist
+1 Smoldering Marsh
+1 Sol Ring
+1 Sorin, Imperious Bloodlord
+1 Starscape Cleric
+1 Strefan, Maurer Progenitor
+1 Stromkirk Captain
+17 Swamp
+1 Swiftfoot Boots
+1 Swords to Plowshares
+1 Talisman of Indulgence
+1 Temple of Malice
+1 Terminate
+1 Uncivil Unrest
+1 Vampire Hexmage
+1 Vampire Nighthawk
+1 Vampire Socialite
+1 Vampire Soulcaller
+1 Vampiric Rites
+1 Vandalblast
+1 Voldaren Ambusher
+1 Voldaren Bloodcaster // Bloodbat Summoner
+1 Voldaren Estate
+1 Vraan, Executioner Thane
+1 Wedding Announcement // Wedding Festivity
+1 Welcoming Vampire
+1 Zagras, Thief of Heartbeats

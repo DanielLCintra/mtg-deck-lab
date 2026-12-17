@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "python3 scripts/prepare_public.py",
+  "outputDirectory": "public",
+  "framework": null
+}

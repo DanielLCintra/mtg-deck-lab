@@ -1,0 +1,16 @@
+{
+  "$schema": "./archidekt.config.schema.json",
+  "username": "",
+  "comment": "Preencha username do Archidekt e o archidektId de cada deck (número da URL https://archidekt.com/decks/ID/...). Rode: python3 scripts/sync_archidekt.py",
+  "decks": [
+    { "id": "giada", "file": "calling_all angels.txt", "archidektId": null, "match": ["Giada, Font of Hope"] },
+    { "id": "yshtola", "file": "final_fantasy control.txt", "archidektId": null, "match": ["Y'shtola, Night's Blessed"] },
+    { "id": "sheoldred", "file": "monoblack_sheoldred (1).txt", "archidektId": null, "match": ["Sheoldred, the Apocalypse"] },
+    { "id": "ghalta", "file": "monogreen_ghalta.txt", "archidektId": null, "match": ["Ghalta, Primal Hunger"] },
+    { "id": "skullbriar", "file": "skullbriar_golgari.txt", "archidektId": null, "match": ["Skullbriar, the Walking Grave"] },
+    { "id": "edgar", "file": "vampires_mardu.txt", "archidektId": null, "match": ["Edgar Markov"] },
+    { "id": "ashling", "file": "dance_of the elements.txt", "archidektId": null, "match": ["Ashling, the Limitless"] },
+    { "id": "kasla", "file": "marcha_das máquinas jeskai.txt", "archidektId": null, "match": ["Kasla, the Broken Halo"] },
+    { "id": "fantastic", "file": "quarteto_fantástico (precon).txt", "archidektId": null, "match": ["Mister Fantastic"] }
+  ]
+}

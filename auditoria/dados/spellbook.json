@@ -1,0 +1,155 @@
+{
+ "source": "Commander Spellbook (backend.commanderspellbook.com/find-my-combos)",
+ "date": "2026-12-17",
+ "decks": {
+  "giada": [],
+  "yshtola": [],
+  "sheoldred": [
+   {
+    "cards": [
+     "Exquisite Blood",
+     "Sanguine Bond"
+    ],
+    "produces": [
+     "Infinite lifegain triggers",
+     "Infinite lifeloss",
+     "Infinite lifegain"
+    ],
+    "id": "690-3966"
+   },
+   {
+    "cards": [
+     "Aetherflux Reservoir",
+     "Exquisite Blood"
+    ],
+    "produces": [
+     "Infinite damage",
+     "Infinite lifegain triggers"
+    ],
+    "id": "3966-4740"
+   },
+   {
+    "cards": [
+     "Sheoldred, the Apocalypse",
+     "Peer into the Abyss"
+    ],
+    "produces": [
+     "Near-infinite card draw for target opponent",
+     "Near-infinite draw triggers for target opponent",
+     "Near-infinite lifeloss for target opponent",
+     "Target opponent loses the game"
+    ],
+    "id": "1561-2498"
+   },
+   {
+    "cards": [
+     "Peer into the Abyss",
+     "Bloodletter of Aclazotz"
+    ],
+    "produces": [
+     "Infinite lifeloss for target opponent",
+     "Target opponent loses the game"
+    ],
+    "id": "1561-5342"
+   },
+   {
+    "cards": [
+     "Unstoppable Slasher",
+     "Bloodletter of Aclazotz"
+    ],
+    "produces": [
+     "Target opponent loses the game",
+     "Infinite lifeloss for target opponent"
+    ],
+    "id": "5342-5944"
+   },
+   {
+    "cards": [
+     "Pox Plague",
+     "Bloodletter of Aclazotz"
+    ],
+    "produces": [
+     "Near-infinite lifeloss for all players"
+    ],
+    "id": "5342-7450"
+   }
+  ],
+  "ghalta": [],
+  "skullbriar": [],
+  "edgar": [
+   {
+    "cards": [
+     "Exquisite Blood",
+     "Marauding Blight-Priest"
+    ],
+    "produces": [
+     "Infinite lifegain triggers",
+     "Infinite lifeloss",
+     "Infinite lifegain"
+    ],
+    "id": "110-3966"
+   },
+   {
+    "cards": [
+     "Aetherflux Reservoir",
+     "Exquisite Blood"
+    ],
+    "produces": [
+     "Infinite damage",
+     "Infinite lifegain triggers"
+    ],
+    "id": "3966-4740"
+   },
+   {
+    "cards": [
+     "Bloodthirsty Conqueror",
+     "Marauding Blight-Priest"
+    ],
+    "produces": [
+     "Infinite lifegain triggers",
+     "Infinite lifeloss",
+     "Infinite lifegain"
+    ],
+    "id": "110-6191"
+   },
+   {
+    "cards": [
+     "Aetherflux Reservoir",
+     "Bloodthirsty Conqueror"
+    ],
+    "produces": [
+     "Infinite damage",
+     "Infinite lifegain triggers"
+    ],
+    "id": "4740-6191"
+   },
+   {
+    "cards": [
+     "Exquisite Blood",
+     "Starscape Cleric"
+    ],
+    "produces": [
+     "Infinite lifegain triggers",
+     "Infinite lifeloss",
+     "Infinite lifegain"
+    ],
+    "id": "3966-5867"
+   },
+   {
+    "cards": [
+     "Bloodthirsty Conqueror",
+     "Starscape Cleric"
+    ],
+    "produces": [
+     "Infinite lifegain triggers",
+     "Infinite lifeloss",
+     "Infinite lifegain"
+    ],
+    "id": "5867-6191"
+   }
+  ],
+  "ashling": [],
+  "kasla": [],
+  "fantastic": []
+ }
+}

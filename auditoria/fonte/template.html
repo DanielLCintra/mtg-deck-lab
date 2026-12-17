@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MTG DECK LAB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/dashboard"><span class="brand-gem"><i class="w"></i><i class="u"></i><i class="b"></i><i class="r"></i><i class="g"></i></span><span>MTG DECK LAB</span></a>
+  <nav class="nav" id="nav">
+    <a href="#/dashboard" data-route="dashboard">Dashboard</a>
+    <a href="#/biblioteca" data-route="biblioteca">Biblioteca</a>
+    <a href="#/comparar" data-route="comparar">Comparar</a>
+    <a href="#/otimizacao" data-route="otimizacao">Otimização</a>
+    <a href="#/final" data-route="final">Configuração final</a>
+    <a href="#/global" data-route="global">Análise global</a>
+  </nav>
+  <div class="search">
+    <input id="gsearch" type="search" placeholder="Buscar carta ou deck…" autocomplete="off" aria-label="Busca global">
+    <div id="gresults" class="search-results" hidden></div>
+  </div>
+</header>
+<main id="app"></main>
+<div id="modal" class="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <button class="modal-x" data-close aria-label="Fechar">×</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+<script type="application/json" id="data">__DATA__</script>
+<script>/*__JS__*/</script>
+</body>
+</html>
