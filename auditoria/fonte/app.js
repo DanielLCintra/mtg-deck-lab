@@ -970,7 +970,10 @@ function render(keepScroll) {
   const [route, a, b] = (location.hash.replace(/^#\/?/, "") || "dashboard").split("/");
   const pages = { dashboard: pageDashboard, biblioteca: pageLibrary, comparar: pageCompare, otimizacao: () => pageOptimize(a), final: pageFinal, global: pageGlobal, deck: () => pageDeck(a, b) };
   app.innerHTML = (pages[route] || pageDashboard)();
-  document.querySelectorAll("#nav a").forEach(x => x.classList.toggle("active", x.dataset.route === route || (route === "deck" && x.dataset.route === "biblioteca")));
+  const activeRoute = route === "deck" ? "biblioteca" : (route || "dashboard");
+  document.querySelectorAll("#nav a, #nav-bottom a").forEach(x => {
+    x.classList.toggle("active", x.dataset.route === activeRoute || (route === "dashboard" && x.dataset.route === "dashboard" && !location.hash));
+  });
   bindImages(app);
   if (keepScroll) window.scrollTo(0, y);
   else if (route === "otimizacao" && a) { const el = document.getElementById("rec-" + a); if (el) el.scrollIntoView({ block: "start" }); else window.scrollTo(0, 0); }
