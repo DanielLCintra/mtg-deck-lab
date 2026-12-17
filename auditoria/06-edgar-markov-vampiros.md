@@ -12,6 +12,7 @@
 - **Permanent Fast Mana (GC):** 0
 - **Combos de duas cartas:** sim
 - **Qualidade técnica (média dos 8):** 6,88/10 · **Ameaça:** 7,22/10 · **Poder (auxiliar):** 7,3/10
+- **Custo estimado (Scryfall):** USD 424,15 · EUR 342,36 · mais caras: Elspeth, Storm Slayer ($54,87), Ocelot Pride ($48,08), Edgar Markov ($43,87), Exquisite Blood ($43,28), Bloodthirsty Conqueror ($41,44)
 
 Tribal coerente e explosivo. A eminência de Edgar cria um Vampiro 1/1 a cada Vampiro conjurado, mesmo da zona de comando. São 33 Vampiros, 5 lordes, um pacote de aristocrats (Blood Artist, Falkenrath Noble, Cordial Vampire, Vraan, Vampiric Rites) e seis combos infinitos de dreno com tutor (Emeritus of Woe → Demonic Tutor). Problemas: 101 cartas, fontes de branco limitadas para um comandante de 3 cores, e algumas cartas fracas (Aetherflux Reservoir, Ajani's Anguish).
 

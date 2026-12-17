@@ -12,6 +12,7 @@
 - **Permanent Fast Mana (GC):** 0
 - **Combos de duas cartas:** não
 - **Qualidade técnica (média dos 8):** 7,25/10 · **Ameaça:** 6/10 · **Poder (auxiliar):** 7,5/10
+- **Custo estimado (Scryfall):** USD 461,39 · EUR 404,98 · mais caras: Sheoldred, the Apocalypse ($117,51), Teferi's Protection ($49,77), The Theorist, Jace Beleren ($38,27), Consecrated Sphinx ($31,97), Sephiroth, Fabled SOLDIER // Sephiroth, One-Winged Angel ($31,9)
 
 O deck mais interativo da coleção. Y'shtola causa 2 de dano a cada oponente e você ganha 2 sempre que conjura uma mágica não-criatura com valor de mana 3 ou mais. Ela também compra no fim do turno se algum jogador perdeu 4+ de vida. Há cerca de 25 cartas que disparam o gatilho, 6 counters, ~13 remoções e motores fortes (Consecrated Sphinx, Jace, Emet-Selch). Problemas: 103 cartas, Mai, Scornful Striker é antissinérgica, há algumas peças do precon fora do plano (Syr Konrad, Dancer's Chakrams) e o fechamento é lento.
 

@@ -12,6 +12,7 @@
 - **Permanent Fast Mana (GC):** 0
 - **Combos de duas cartas:** não
 - **Qualidade técnica (média dos 8):** 6,5/10 · **Ameaça:** 4,85/10 · **Poder (auxiliar):** 6,5/10
+- **Custo estimado (Scryfall):** USD 68,77 · EUR 62,29 · mais caras: Clever Concealment ($6,13), Three Visits ($5,47), Rejuvenating Springs ($4,97), Galactus, Devourer of Worlds ($4,8), Mind's Dilation ($4,27)
 
 Precon spellslinger WURG: Mister Fantastic compra no combate após não-criatura e copia triggers. Annie Joins Up dobra lendárias — essencial. Família FF, rebound, Cosmic Crucible e Valeria sustentam o midrange. Reed Richards fica (Melhor no Kasla com Locust, mas mover quebraria 100 cartas). Lento, Ultimate Nullification exige sac lendário, Negative Zone Portal é fraco.
 

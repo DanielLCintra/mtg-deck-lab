@@ -12,6 +12,7 @@
 - **Permanent Fast Mana (GC):** 0
 - **Combos de duas cartas:** não
 - **Qualidade técnica (média dos 8):** 6,12/10 · **Ameaça:** 5,1/10 · **Poder (auxiliar):** 6,5/10
+- **Custo estimado (Scryfall):** USD 81,97 · EUR 81,63 · mais caras: Bloom Tender ($15), Springleaf Parade ($9,7), Selvala, Heart of the Wilds ($6,4), Abundant Countryside ($4,65), Timeless Lotus ($4,13)
 
 Tribal de Elementais bem temático: Ashling dá evoke {4} a Elementais da mão e, ao sacrificar um Elemental não-token, cria uma cópia com pressa que exige WUBRG no fim do turno ou morre. O deck empilha as cinco Incarnações (Belonging, Impulsivity, Jubilation, Lamentation, Subterfuge), cheat de criaturas (Incandescent Soulstoke, Kindred Summons), valor de ETB dobrado (Yarok) com Risen Reef e Omnaths, reanimação (Horde of Notions) e finisher de combate (Mass of Mysteries com myriad). Problemas: 101 cartas, curva alta (MV médio ~4,2), base 5 cores com pips verdes pesados e Shatter the Sky, wipe simétrico que pune o plano go-wide.
 

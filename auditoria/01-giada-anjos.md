@@ -12,6 +12,7 @@
 - **Permanent Fast Mana (GC):** 0
 - **Combos de duas cartas:** não
 - **Qualidade técnica (média dos 8):** 6,12/10 · **Ameaça:** 4,65/10 · **Poder (auxiliar):** 6/10
+- **Custo estimado (Scryfall):** USD 118,57 · EUR 112,96 · mais caras: Resplendent Angel ($11,86), Pearl Medallion ($10,88), Ajani, Strength of the Pride ($10,03), Authority of the Consuls ($5,78), Vanquisher's Banner ($5,48)
 
 Tribal de Anjos coerente com Giada: 27 Anjos (contando Giada e Metallic Mimic) e motores de marcador (Herald of War, Exemplar of Light, Youthful Valkyrie) que escalam com ela. Uma segunda camada de ganho de vida alimenta Righteous Valkyrie, Resplendent Angel, Speaker of the Heavens, Ob Nixilis, the Ascended e Ajani. Os problemas são de lapidação: 101 cartas, topo de curva pesado, três wipes simétricos num deck que depende do tabuleiro e nenhuma proteção em massa.
 

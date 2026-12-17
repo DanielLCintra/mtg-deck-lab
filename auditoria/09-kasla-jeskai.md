@@ -12,6 +12,7 @@
 - **Permanent Fast Mana (GC):** 0
 - **Combos de duas cartas:** não
 - **Qualidade técnica (média dos 8):** 5,88/10 · **Ameaça:** 4,8/10 · **Poder (auxiliar):** 6/10
+- **Custo estimado (Scryfall):** USD 79,66 · EUR 70,03 · mais caras: Nesting Dovehawk ($21,55), The Locust God ($6,87), Umbra Mystic ($5,49), Mentor of the Meek ($4,64), Skullclamp ($4,49)
 
 Precon Jeskai de convoke: Kasla compra ao conjurar outra mágica com convoke. Tokens (Kykar, Instigator, Kher Keep, Awakener), Impact Tremors, Skullclamp e The Locust God fecham grind e dano. Lista legal com 100 cartas. Ainda carrega resquícios de Planechase (Ichor Elixir, Path of the Ghosthunter) e um pacote de auras fraco (Kor Spiritdancer, Umbra Mystic, Sentinel's Eyes), mantidos por falta de substituto nas listas.
 

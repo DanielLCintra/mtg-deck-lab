@@ -12,6 +12,7 @@
 - **Permanent Fast Mana (GC):** 0
 - **Combos de duas cartas:** sim
 - **Qualidade técnica (média dos 8):** 7/10 · **Ameaça:** 7,27/10 · **Poder (auxiliar):** 7,8/10
+- **Custo estimado (Scryfall):** USD 765,17 · EUR 587,35 · mais caras: Sheoldred, the Apocalypse ($117,51), Urborg, Tomb of Yawgmoth ($55,86), Vampiric Tutor ($52,51), Exquisite Blood ($43,28), Bloodletter of Aclazotz ($37,27)
 
 Deck poderoso, com três planos disputando espaço: (1) punição por compra, que é o plano da comandante; (2) descarte e mão vazia, que é o pacote dos Tinybones; (3) reanimação e dreno. Os planos 1 e 3 convivem bem. O 2 conflita em parte com o 1, porque Howling Mine dá cartas enquanto Davriel e Trinket Thief recompensam mão vazia. Efeitos simétricos como Oppression também machucam você. É o único deck da coleção com 100 cartas exatas.
 

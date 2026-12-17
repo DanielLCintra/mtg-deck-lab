@@ -30,6 +30,9 @@ def deck_report(d, data):
          f"- **Permanent Fast Mana (GC):** {d.get('officialBracket', {}).get('flags', {}).get('permanentFastMana', 0)}",
          f"- **Combos de duas cartas:** {'sim' if d.get('officialBracket', {}).get('flags', {}).get('twoCardCombos') else 'não'}",
          f"- **Qualidade técnica (média dos 8):** {fmt(d['overall'])}/10 · **Ameaça:** {fmt(d.get('threat', 0))}/10 · **Poder (auxiliar):** {fmt(d['power'])}/10",
+         f"- **Custo estimado (Scryfall):** USD {fmt(d.get('costs', {}).get('totalUsd', 0))} · EUR {fmt(d.get('costs', {}).get('totalEur', 0))}"
+         + ("" if not d.get("costs", {}).get("top") else
+            " · mais caras: " + ", ".join(f"{t['name']} (${fmt(t['priceUsd'])})" for t in d["costs"]["top"][:5] if t.get("priceUsd") is not None)),
          "", d["summary"], "",
          "## Estratégia", "",
          f"- **Plano principal:** {d['strategy']['main']}",
@@ -94,18 +97,28 @@ def overview(data):
     L = ["# MTG DECK LAB — Visão geral da coleção", "",
          "> Gerado automaticamente. Nenhuma carta externa foi sugerida: todas as recomendações usam apenas cartas das suas seis listas. O dashboard interativo está em `auditoria/mtg-deck-lab.html`.", "",
          g["overview"], "", "## Ranking (estimativas)", "", g["scoreNote"], "",
-         "| # | Deck | " + " | ".join(SCORE_LABEL[k] for k in data["scoreKeys"]) + " | Construção | Bracket oficial | Ameaça |",
-         "|---|---|" + "---|" * (len(data["scoreKeys"]) + 3)]
+         "| # | Deck | " + " | ".join(SCORE_LABEL[k] for k in data["scoreKeys"]) + " | Construção | Bracket oficial | Ameaça | USD |",
+         "|---|---|" + "---|" * (len(data["scoreKeys"]) + 4)]
     for i, d in enumerate(ranked, 1):
         L.append(f"| {i} | {names[d['id']]} | " + " | ".join(str(d["scores"][k]) for k in data["scoreKeys"]) +
-                 f" | **{fmt(d['overall'])}** | {d.get('bracketLabel', d['bracket'])} | {fmt(d.get('threat', 0))} |")
+                 f" | **{fmt(d['overall'])}** | {d.get('bracketLabel', d['bracket'])} | {fmt(d.get('threat', 0))} | {fmt(d.get('costs', {}).get('totalUsd', 0))} |")
     src = (data.get("brackets") or {}).get("source") or {}
+    cc = data.get("collectionCosts") or {}
     L += ["", "## Critérios", "", *[f"- **{SCORE_LABEL[k]}:** {v}" for k, v in g["criteria"].items()], "",
           "## Commander Brackets (oficial WotC)", "",
           f"Fonte: [{src.get('title', 'Commander Brackets')}]({src.get('url', 'https://magic.wizards.com/en/formats/commander')}) "
           f"({src.get('date', '2026-12-14')}).", "",
           "Qualidade técnica e Bracket oficial são eixos independentes.", "",
-          "## Diversidade", "", g["diversity"], "", "**Lacunas da coleção (não são recomendações de compra):**", "",
+          "## Custos (Scryfall)", "",
+          f"- **Coleção:** USD {fmt(cc.get('totalUsd', 0))} · EUR {fmt(cc.get('totalEur', 0))} · média {fmt(cc.get('avgDeckUsd', 0))}/deck",
+          f"- **Fonte:** {cc.get('source', 'Scryfall')} ({cc.get('asOf', '')})", "",
+          "| Deck | USD | EUR | Top carta |", "|---|---:|---:|---|"]
+    for d in sorted(data["decks"], key=lambda x: -x.get("costs", {}).get("totalUsd", 0)):
+        top = (d.get("costs") or {}).get("top") or [{}]
+        t0 = top[0] if top else {}
+        L.append(f"| {names[d['id']]} | {fmt(d.get('costs', {}).get('totalUsd', 0))} | {fmt(d.get('costs', {}).get('totalEur', 0))} | "
+                 f"{t0.get('name', '—')} ({fmt(t0.get('priceUsd')) if t0.get('priceUsd') is not None else '—'}) |")
+    L += ["", "## Diversidade", "", g["diversity"], "", "**Lacunas da coleção (não são recomendações de compra):**", "",
           *[f"- {x}" for x in g["gaps"]], "", "## Pendências", "", *[f"- {x}" for x in g["pending"]], ""]
     return "\n".join(L) + "\n"
 

@@ -32,6 +32,7 @@ let lastSyncPayload = null;
 /* ---------- utilidades ---------- */
 const h = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmt = n => (Math.round(n * 100) / 100).toLocaleString("pt-BR");
+const money = (n, cur = "USD") => n == null || n === "" ? "—" : (cur === "EUR" ? "€" : "$") + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const deckName = id => D.deckNames[id] || id;
 const pipsHtml = cols => `<span class="pips">${(cols.length ? cols : ["C"]).map(c => `<i class="pip ${c}" title="${COLOR_NAME[c] || "Incolor"}"></i>`).join("")}</span>`;
 const clsBadge = c => `<span class="cls cls-${CLASS_IDX[c]}">${h(c)}</span>`;
@@ -245,8 +246,31 @@ function pkgDots(d) {
   }).join("");
 }
 function rankRows(mode) {
-  const key = { threat: d => d.threat, power: d => d.power, overall: d => d.overall, salt: d => d.salt, velocidade: d => d.scores.velocidade, vitoria: d => d.scores.vitoria, bracket: d => +d.bracket }[mode] || (d => d.threat);
+  const key = { threat: d => d.threat, power: d => d.power, overall: d => d.overall, salt: d => d.salt, velocidade: d => d.scores.velocidade, vitoria: d => d.scores.vitoria, bracket: d => +d.bracket, cost: d => (d.costs && d.costs.totalUsd) || 0 }[mode] || (d => d.threat);
   return [...DECKS].sort((a, b) => key(b) - key(a) || b.power - a.power);
+}
+function costSection(collection) {
+  const cc = collection || D.collectionCosts || {};
+  const ranked = rankRows("cost");
+  const max = ranked[0] && ranked[0].costs ? ranked[0].costs.totalUsd : 1;
+  return `<section class="dash-section">
+    <div class="dash-section-head">
+      <h2>Custos da coleção</h2>
+      <p>Preços Scryfall USD/EUR (edição do cache)· snapshot ${h(cc.asOf || D.generated)}. Não inclui frete, impostos nem foil.</p>
+    </div>
+    <div class="cost-kpis">
+      <div><div class="l">Total (9 decks)</div><div class="v">${money(cc.totalUsd)}</div><div class="s">${money(cc.totalEur, "EUR")} · média ${money(cc.avgDeckUsd)}/deck</div></div>
+      <div><div class="l">Com preço</div><div class="v">${fmt(cc.priced || 0)}</div><div class="s">${fmt(cc.unpriced || 0)} sem cotação USD/EUR</div></div>
+      <div><div class="l">Mais caro</div><div class="v small-v">${cc.mostExpensive && cc.mostExpensive[0] ? h(deckName(cc.mostExpensive[0].id)) : "—"}</div><div class="s">${cc.mostExpensive && cc.mostExpensive[0] ? money(cc.mostExpensive[0].totalUsd) : ""}</div></div>
+      <div><div class="l">Mais barato</div><div class="v small-v">${cc.cheapest && cc.cheapest[0] ? h(deckName(cc.cheapest[0].id)) : "—"}</div><div class="s">${cc.cheapest && cc.cheapest[0] ? money(cc.cheapest[0].totalUsd) : ""}</div></div>
+    </div>
+    <div class="cost-bars">${ranked.map(d => `
+      <a class="cost-bar-row" href="#/deck/${d.id}">
+        <span class="cost-bar-label">${pipsHtml(d.colorIdentity)} ${h(deckName(d.id))}</span>
+        <span class="cost-bar-track"><i style="width:${max ? Math.max(3, 100 * d.costs.totalUsd / max) : 0}%"></i></span>
+        <span class="cost-bar-val">${money(d.costs.totalUsd)}</span>
+      </a>`).join("")}</div>
+  </section>`;
 }
 
 function playRows() {
@@ -391,8 +415,8 @@ function pageDashboard() {
   const decided = counts.sim + counts.nao + counts.avaliar;
   const undecided = RECS.length - decided;
   const top = RECS.filter(r => r.priority === "Alta" && r.inProposal);
-  const modes = [["threat", "Ameaça"], ["bracket", "Bracket"], ["overall", "Construção"], ["vitoria", "Finisher"], ["salt", "Sal"]];
-  const metric = d => ({ threat: d.threat, power: d.power, overall: d.overall, salt: d.salt, velocidade: d.scores.velocidade, vitoria: d.scores.vitoria, bracket: +d.bracket }[state.rankBy]);
+  const modes = [["threat", "Ameaça"], ["cost", "Custo"], ["bracket", "Bracket"], ["overall", "Construção"], ["vitoria", "Finisher"], ["salt", "Sal"]];
+  const metric = d => ({ threat: d.threat, power: d.power, overall: d.overall, salt: d.salt, velocidade: d.scores.velocidade, vitoria: d.scores.vitoria, bracket: +d.bracket, cost: (d.costs && d.costs.totalUsd) || 0 }[state.rankBy]);
   const byBracket = [5, 4, 3, 2, 1].map(n => {
     const meta = BRACKET_META[n] || BRACKET_META[String(n)] || {};
     return { n, name: meta.name || ("Bracket " + n), decks: DECKS.filter(d => +d.bracket === n) };
@@ -412,6 +436,7 @@ function pageDashboard() {
           <span><b>${legal}</b> legais (100)</span>
           <span><b>${gcs}</b> Game Changers</span>
           <span><b>${inf}</b> infinitos</span>
+          <span><b>${money((D.collectionCosts || {}).totalUsd)}</b> coleção</span>
           <span>WotC ${h(BRACKET_SRC.date || "14/12/2026")}</span>
         </div>
         <div class="dash-hero-actions">
@@ -435,6 +460,8 @@ function pageDashboard() {
       </div>
     </header>
 
+    ${costSection()}
+
     <section class="dash-section">
       <div class="dash-section-head">
         <h2>Brackets da coleção</h2>
@@ -448,7 +475,7 @@ function pageDashboard() {
               ${cmdArt(d, "art_crop", "lane-thumb")}
               <span class="lane-deck-text">
                 <span class="lane-deck-name">${pipsHtml(d.colorIdentity)} ${h(deckName(d.id))}</span>
-                <span class="sub">${h(d.commander.split(",")[0])} · ${d.gameChangers.length ? d.gameChangers.length + " GC" : "0 GC"}${d.infiniteCount ? " · " + d.infiniteCount + "∞" : ""}</span>
+                <span class="sub">${h(d.commander.split(",")[0])} · ${money(d.costs && d.costs.totalUsd)} · ${d.gameChangers.length ? d.gameChangers.length + " GC" : "0 GC"}${d.infiniteCount ? " · " + d.infiniteCount + "∞" : ""}</span>
               </span>
             </a>`).join("")}</div>
         </div>`).join("")}</div>
@@ -461,7 +488,7 @@ function pageDashboard() {
             <h2>Ranking</h2>
             <div class="seg" role="group">${modes.map(([k, l]) => `<button data-rank="${k}" class="${state.rankBy === k ? "on" : ""}">${l}</button>`).join("")}</div>
           </div>
-          <table class="rank-table"><thead><tr><th>#</th><th>Deck</th><th>Como vence</th><th>Bracket</th><th>Métrica</th></tr></thead><tbody>
+          <table class="rank-table"><thead><tr><th>#</th><th>Deck</th><th>Como vence</th><th>Bracket</th><th class="num">USD</th><th>Métrica</th></tr></thead><tbody>
           ${ranked.map((d, i) => `<tr class="click" data-go="#/deck/${d.id}">
             <td>${i + 1}</td>
             <td class="deck-cell">
@@ -470,7 +497,8 @@ function pageDashboard() {
             </td>
             <td class="win-cell">${h(d.headline)}</td>
             <td>${bracketBadge(d.bracket, d.bracketName)}</td>
-            <td style="min-width:110px">${state.rankBy === "bracket" ? "—" : meter(metric(d))}</td>
+            <td class="num small">${money(d.costs && d.costs.totalUsd)}</td>
+            <td style="min-width:110px">${state.rankBy === "bracket" ? "—" : state.rankBy === "cost" ? money(d.costs.totalUsd) : meter(metric(d))}</td>
           </tr>`).join("")}
           </tbody></table>
         </div>
@@ -525,7 +553,7 @@ function deckCard(d) {
       <div class="small" style="margin:4px 0 8px">${h(d.headline)}</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip">${h(d.archetype)}</span>${bracketBadge(d.bracket, d.bracketName)}
         ${d.infiniteCount ? `<span class="chip">${d.infiniteCount}∞</span>` : ""} ${d.gameChangers.length ? `<span class="chip">${d.gameChangers.length} GC</span>` : ""}</div>
-      <div class="row small" style="margin-top:10px"><span class="muted">Ameaça ${fmt(d.threat)} · Construção ${fmt(d.overall)}</span>
+      <div class="row small" style="margin-top:10px"><span class="muted">${money(d.costs && d.costs.totalUsd)} · Ameaça ${fmt(d.threat)} · Construção ${fmt(d.overall)}</span>
         ${d.stats.total !== 100 ? `<span class="prio prio-Alta">${d.stats.total}</span>` : `<span class="prio" style="background:#163222;color:#7fdcaa">100 ✓</span>`}</div>
     </div>
   </div>`;
@@ -568,6 +596,7 @@ function pageDeck(id, tab) {
         <div class="muted">${h(d.commander)} · ${h(d.archetypeDetail)}</div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0">
           ${bracketBadge(d.bracket, d.bracketName)}
+          <span class="chip">${money(d.costs && d.costs.totalUsd)}</span>
           <span class="chip">Ameaça ${fmt(d.threat)}/10</span>
           <span class="chip">Construção ${fmt(d.overall)}/10</span>
           <span class="chip">Poder ${fmt(d.power)}/10</span>
@@ -587,6 +616,27 @@ function pageDeck(id, tab) {
     <div class="tabs" role="tablist">${DECK_TABS.map(([k, l]) => `<button role="tab" class="${k === tab ? "on" : ""}" data-go="#/deck/${id}/${k}">${l}</button>`).join("")}</div>
     ${body}`;
 }
+function deckCostPanel(d) {
+  const c = d.costs || {};
+  const top = c.top || [];
+  const buckets = c.buckets || {};
+  const costRank = rankRows("cost").findIndex(x => x.id === d.id) + 1;
+  return `<div class="panel">
+    <h3>Custo do deck</h3>
+    <div class="grid g2" style="gap:10px">
+      <div class="statbox"><div class="l">Total USD</div><div class="v">${money(c.totalUsd)}</div><div class="s">#${costRank} na coleção</div></div>
+      <div class="statbox"><div class="l">Total EUR</div><div class="v">${money(c.totalEur, "EUR")}</div><div class="s">média ${money(c.avgUsd)}/carta cotada</div></div>
+    </div>
+    <p class="small muted" style="margin-top:8px">${fmt(c.priced || 0)} com preço · ${fmt(c.unpriced || 0)} sem cotação · top 5 = ${fmt(c.top5SharePct || 0)}% do valor</p>
+    <h4>Faixas (USD por carta)</h4>
+    ${hbars([["< $1", buckets["0-1"] || 0], ["$1–5", buckets["1-5"] || 0], ["$5–15", buckets["5-15"] || 0], ["$15–40", buckets["15-40"] || 0], ["$40+", buckets["40+"] || 0], ["Sem preço", buckets.sem_preco || 0]])}
+    <h4 style="margin-top:12px">Cartas mais caras</h4>
+    <table class="small"><thead><tr><th>Carta</th><th class="num">USD</th><th class="num">Linha</th></tr></thead><tbody>
+      ${top.slice(0, 10).map(t => `<tr class="click" data-card="${h(t.name)}" data-deck="${d.id}"><td>${h(t.name)}${t.gameChanger ? ' <span class="chip">GC</span>' : ""}</td><td class="num">${money(t.priceUsd)}</td><td class="num">${money(t.lineUsd)}</td></tr>`).join("")}
+    </tbody></table>
+    <p class="small dim" style="margin-top:8px">${h(c.source || "Scryfall")}</p>
+  </div>`;
+}
 function deckOverview(d) {
   const s = d.strategy;
   const threatRank = rankRows("threat").findIndex(x => x.id === d.id) + 1;
@@ -603,8 +653,9 @@ function deckOverview(d) {
       <div class="sep"></div>
       <h4>Pacotes (% das mágicas)</h4>
       ${hbars(PKG_SHOW.map(k => [PKG_LABEL[k], d.packages[k] || 0]), "linear-gradient(90deg,#b98f35,#f1d58a)")}
-      <p class="small muted" style="margin-top:8px">${d.stats.lands} terrenos · MV médio ${fmt(d.stats.avgMv)} · ${d.infiniteCount} infinito(s) · ${d.gameChangers.length} Game Changer(s)</p>
+      <p class="small muted" style="margin-top:8px">${d.stats.lands} terrenos · MV médio ${fmt(d.stats.avgMv)} · ${d.infiniteCount} infinito(s) · ${d.gameChangers.length} Game Changer(s) · ${money(d.costs && d.costs.totalUsd)}</p>
     </div>
+    ${deckCostPanel(d)}
     <div class="panel"><h3>Estratégia</h3><p><b>Plano principal:</b> ${h(s.main)}</p><ul class="list">${s.secondary.map(x => `<li>${h(x)}</li>`).join("")}</ul>
       <div class="sep"></div><p><b>Início:</b> ${h(s.early)}</p><p><b>Meio:</b> ${h(s.mid)}</p><p><b>Final:</b> ${h(s.late)}</p><p><b>Dependência do comandante:</b> ${h(s.dependency)}</p>
       <h4>Condições de vitória</h4><ul class="list">${s.wincons.map(x => `<li>${h(x)}</li>`).join("")}</ul></div>
@@ -636,7 +687,7 @@ function cardRows(d) {
   const q = f.q.toLowerCase();
   let rows = d.cards.filter(e => (!q || (e.name + " " + e.oracle + " " + e.function + " " + e.analysis).toLowerCase().includes(q)) &&
     (!f.cls || e.class === f.cls) && (!f.type || e.type === f.type) && (!f.role || e.roles.includes(f.role)) && (!f.rec || e.rec === f.rec));
-  const key = { name: e => e.name, cmc: e => e.cmc, type: e => e.type, class: e => CLASS_IDX[e.class] * 1000 + e.cmc, rec: e => e.rec, qty: e => e.qty }[so.k];
+  const key = { name: e => e.name, cmc: e => e.cmc, type: e => e.type, class: e => CLASS_IDX[e.class] * 1000 + e.cmc, rec: e => e.rec, qty: e => e.qty, price: e => e.priceUsd == null ? -1 : e.priceUsd }[so.k];
   rows.sort((a, b) => { const x = key(a), y = key(b); return (x > y ? 1 : x < y ? -1 : a.name.localeCompare(b.name)) * so.dir; });
   return { f, so, rows };
 }
@@ -650,11 +701,11 @@ function deckCards(d) {
       <select data-cf="type" data-deck="${d.id}"><option value="">Todos os tipos</option>${types.map(t => `<option${t === f.type ? " selected" : ""}>${h(t)}</option>`).join("")}</select>
       <select data-cf="role" data-deck="${d.id}"><option value="">Todas as funções</option>${Object.entries(D.roles).map(([k, l]) => `<option value="${k}"${k === f.role ? " selected" : ""}>${h(l)}</option>`).join("")}</select>
       <select data-cf="rec" data-deck="${d.id}"><option value="">Qualquer recomendação</option>${["Manter", "Cortar", "Mover"].map(r => `<option${r === f.rec ? " selected" : ""}>${r}</option>`).join("")}</select>
-      <span class="muted small">${rows.length} de ${d.cards.length} linhas</span>
+      <span class="muted small">${rows.length} de ${d.cards.length} · deck ${money(d.costs && d.costs.totalUsd)}</span>
     </div>
-    <div class="table-wrap"><table><thead><tr>${th("name", "Carta")}${th("qty", "Qtd", "num")}${th("cmc", "MV", "num")}<th>Custo</th>${th("type", "Tipo")}${th("class", "Classificação")}<th>Função</th>${th("rec", "Recomendação")}</tr></thead>
-    <tbody>${rows.map(e => `<tr class="click" data-card="${h(e.name)}" data-deck="${d.id}"><td><b>${h(e.name)}</b>${e.gameChanger ? ' <span class="chip" title="Game Changer">GC</span>' : ""}</td><td class="num">${e.qty}</td><td class="num">${e.type === "Terreno" ? "—" : fmt(e.cmc)}</td><td>${mana(e.manaCost)}</td><td class="small">${h(e.type)}</td><td>${clsBadge(e.class)}</td><td class="small">${h(e.function)}</td>
-      <td class="small">${e.rec === "Mover" ? `Mover → ${h(deckName(e.alt))}` : h(e.rec)}</td></tr>`).join("") || `<tr><td colspan="8" class="empty">Nenhuma carta corresponde aos filtros.</td></tr>`}</tbody></table></div>`;
+    <div class="table-wrap"><table><thead><tr>${th("name", "Carta")}${th("qty", "Qtd", "num")}${th("cmc", "MV", "num")}${th("price", "USD", "num")}<th>Mana</th>${th("type", "Tipo")}${th("class", "Classificação")}<th>Função</th>${th("rec", "Recomendação")}</tr></thead>
+    <tbody>${rows.map(e => `<tr class="click" data-card="${h(e.name)}" data-deck="${d.id}"><td><b>${h(e.name)}</b>${e.gameChanger ? ' <span class="chip" title="Game Changer">GC</span>' : ""}</td><td class="num">${e.qty}</td><td class="num">${e.type === "Terreno" ? "—" : fmt(e.cmc)}</td><td class="num">${money(e.priceUsd)}</td><td>${mana(e.manaCost)}</td><td class="small">${h(e.type)}</td><td>${clsBadge(e.class)}</td><td class="small">${h(e.function)}</td>
+      <td class="small">${e.rec === "Mover" ? `Mover → ${h(deckName(e.alt))}` : h(e.rec)}</td></tr>`).join("") || `<tr><td colspan="9" class="empty">Nenhuma carta corresponde aos filtros.</td></tr>`}</tbody></table></div>`;
 }
 function comboBlock(c, deckId) {
   return `<div class="panel"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><h3>${h(c.name)}</h3><span class="chip">${h(c.type)}</span></div>
@@ -703,6 +754,9 @@ function pageCompare() {
   const sel = state.compare.map(id => BY_ID[id]);
   const rows = [["Comandante", d => h(d.commander)], ["Arquétipo", d => h(d.archetype)],
     ["Bracket oficial", d => bracketBadge(d.bracket, d.bracketName)],
+    ["Custo USD", d => `<b>${money(d.costs && d.costs.totalUsd)}</b>`],
+    ["Custo EUR", d => money(d.costs && d.costs.totalEur, "EUR")],
+    ["Carta mais cara", d => { const t = d.costs && d.costs.top && d.costs.top[0]; return t ? `${h(t.name)} (${money(t.priceUsd)})` : "—"; }],
     ["Qualidade técnica", d => `<b>${fmt(d.overall)}</b>`],
     ["Ameaça na mesa", d => fmt(d.threat)],
     ["Poder (auxiliar)", d => fmt(d.power)],
@@ -805,8 +859,8 @@ function pageGlobal() {
       <div class="panel"><h3>Diversidade</h3><p>${h(g.diversity)}</p><h4>Lacunas da coleção</h4><ul class="list">${g.gaps.map(x => `<li>${h(x)}</li>`).join("")}</ul><p class="small muted">Lacunas são uma descrição da coleção, não sugestões de compra.</p></div>
       <div class="panel"><h3>Critérios de pontuação</h3><dl class="fields">${Object.entries(g.criteria).map(([k, v]) => `<dt>${SCORE_LABEL[k]}</dt><dd>${h(v)}</dd>`).join("")}</dl><p class="small muted" style="margin-top:10px">${h(g.scoreNote)} A nota geral é a média simples dos 8 critérios.</p></div>
       <div class="panel"><h3>Pendências e informações incompletas</h3><ul class="list">${g.pending.map(x => `<li>${h(x)}</li>`).join("")}</ul></div></div>
-    <div class="panel" style="margin-top:14px"><h3>Resumo por deck</h3><div class="table-wrap" style="max-height:none"><table><thead><tr><th>Deck</th><th>Bracket oficial</th><th class="num">Construção</th><th class="num">Ameaça</th><th>Veredito</th></tr></thead><tbody>
-      ${[...DECKS].sort((a, b) => (+b.bracket - +a.bracket) || b.overall - a.overall).map(d => `<tr class="click" data-go="#/deck/${d.id}"><td>${pipsHtml(d.colorIdentity)} <b>${h(deckName(d.id))}</b></td><td>${bracketBadge(d.bracket, d.bracketName)}</td><td class="num">${fmt(d.overall)}</td><td class="num">${fmt(d.threat)}</td><td class="small">${h(d.verdict)}</td></tr>`).join("")}</tbody></table></div></div>`;
+    <div class="panel" style="margin-top:14px"><h3>Resumo por deck</h3><div class="table-wrap" style="max-height:none"><table><thead><tr><th>Deck</th><th>Bracket oficial</th><th class="num">USD</th><th class="num">Construção</th><th class="num">Ameaça</th><th>Veredito</th></tr></thead><tbody>
+      ${[...DECKS].sort((a, b) => ((b.costs && b.costs.totalUsd) || 0) - ((a.costs && a.costs.totalUsd) || 0)).map(d => `<tr class="click" data-go="#/deck/${d.id}"><td>${pipsHtml(d.colorIdentity)} <b>${h(deckName(d.id))}</b></td><td>${bracketBadge(d.bracket, d.bracketName)}</td><td class="num">${money(d.costs && d.costs.totalUsd)}</td><td class="num">${fmt(d.overall)}</td><td class="num">${fmt(d.threat)}</td><td class="small">${h(d.verdict)}</td></tr>`).join("")}</tbody></table></div></div>`;
 }
 
 /* ---------- modal de carta ---------- */
@@ -819,7 +873,8 @@ function openCard(name, deckId) {
   const recs = RECS.filter(r => Object.values(r.ops).some(op => [...op.add, ...op.remove].some(([n]) => n === name)));
   document.getElementById("modal-body").innerHTML = `<div class="card-modal"><div>${cardImg(e)}${e.scryfall ? `<p class="small" style="margin-top:8px"><a href="${h(e.scryfall)}" target="_blank" rel="noopener">Abrir no Scryfall ↗</a></p>` : ""}</div>
     <div><h2>${h(e.name)}</h2><div>${mana(e.manaCost)} <span class="muted">· ${h(e.typeLine)} · MV ${fmt(e.cmc)}</span></div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0">${clsBadge(e.class)}${e.roles.map(r => `<span class="chip">${h(D.roles[r])}</span>`).join("")}${e.gameChanger ? '<span class="chip">Game Changer</span>' : ""}<span class="chip">${h(deckName(d.id))}</span></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0">${clsBadge(e.class)}${e.roles.map(r => `<span class="chip">${h(D.roles[r])}</span>`).join("")}${e.gameChanger ? '<span class="chip">Game Changer</span>' : ""}<span class="chip">${h(deckName(d.id))}</span>
+        <span class="chip">${money(e.priceUsd)}${e.priceEur != null ? " · " + money(e.priceEur, "EUR") : ""}</span></div>
       <h4>Texto Oracle</h4><div class="oracle">${h(e.oracle)}</div>
       <h4 style="margin-top:12px">Análise no deck</h4><p><b>${h(e.function)}.</b> ${h(e.analysis)}</p>
       <p><b>Recomendação:</b> ${e.rec === "Mover" ? `Mover para ${h(deckName(e.alt))}` : h(e.rec)}</p>

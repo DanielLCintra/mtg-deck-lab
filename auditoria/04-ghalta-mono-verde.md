@@ -12,6 +12,7 @@
 - **Permanent Fast Mana (GC):** 0
 - **Combos de duas cartas:** não
 - **Qualidade técnica (média dos 8):** 5,62/10 · **Ameaça:** 4,6/10 · **Poder (auxiliar):** 5,5/10
+- **Custo estimado (Scryfall):** USD 69,28 · EUR 54,01 · mais caras: Cultivator Colossus ($5,7), Emerald Medallion ($5,54), Impervious Greatwurm ($4,76), Kogla, the Titan Ape ($4,61), Rishkar's Expertise ($3,81)
 
 Deck de ramp e criaturas grandes, honesto e coerente com Ghalta, que custa {10}{G}{G} menos o poder total das suas criaturas. O plano é baixar corpos de poder alto e baratos (Pugnacious Hammerskull 6/6 por 3, Krotiq Nestguard 4/4 por 3, Topiary Stomper 4/4 por 3) e lançar Ghalta cedo. Tem 103 cartas, algumas peças de baixo impacto que rendem mais no Skullbriar e quase nenhuma interação em massa.
 

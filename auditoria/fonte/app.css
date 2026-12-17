@@ -290,6 +290,21 @@ tbody tr.click{cursor:pointer}tbody tr.click:hover{background:rgba(232,213,163,.
   to{opacity:1;transform:translateY(0)}
 }
 
+.cost-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.cost-kpis>div{padding:12px 0;border-top:1px solid var(--line)}
+.cost-kpis .l{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.cost-kpis .v{font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--gold2);line-height:1.1;margin:4px 0}
+.cost-kpis .v.small-v{font-size:18px}
+.cost-kpis .s{font-size:12px;color:var(--dim)}
+.cost-bars{display:grid;gap:8px}
+.cost-bar-row{display:grid;grid-template-columns:minmax(120px,180px) 1fr 72px;gap:10px;align-items:center;color:var(--text);text-decoration:none;padding:4px 0}
+.cost-bar-row:hover{color:var(--gold2);text-decoration:none}
+.cost-bar-label{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cost-bar-track{height:6px;background:var(--bg2);border-radius:3px;overflow:hidden;border:1px solid var(--line)}
+.cost-bar-track>i{display:block;height:100%;background:var(--gold);border-radius:2px}
+.cost-bar-val{font-variant-numeric:tabular-nums;font-size:13px;text-align:right;color:var(--gold2);font-weight:600}
+@media (max-width:720px){.cost-kpis{grid-template-columns:1fr 1fr}.cost-bar-row{grid-template-columns:1fr 64px}.cost-bar-track{display:none}}
+
 .toast{
   position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(12px);
   z-index:60;padding:10px 16px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);

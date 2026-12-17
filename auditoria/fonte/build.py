@@ -50,19 +50,38 @@ def parse_list(path):
     return out
 
 
-def load_scryfall(names):
+def _scryfall_collection(names_batch):
+    body = json.dumps({"identifiers": [{"name": n} for n in names_batch]}).encode()
+    req = urllib.request.Request("https://api.scryfall.com/cards/collection", data=body, headers={
+        "Content-Type": "application/json", "Accept": "application/json", "User-Agent": "mtg-deck-lab/1.0"})
+    return json.load(urllib.request.urlopen(req))["data"]
+
+
+def load_scryfall(names, refresh_prices=True):
+    """Carrega cache local; completa faltantes e, por padrão, atualiza preços Scryfall."""
     cards = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
-    missing = sorted({n.split(" // ")[0] for n in names} - set(cards))
-    for i in range(0, len(missing), 75):
-        body = json.dumps({"identifiers": [{"name": n} for n in missing[i:i + 75]]}).encode()
-        req = urllib.request.Request("https://api.scryfall.com/cards/collection", data=body, headers={
-            "Content-Type": "application/json", "Accept": "application/json", "User-Agent": "mtg-deck-lab/1.0"})
-        for c in json.load(urllib.request.urlopen(req))["data"]:
+    want = sorted({n.split(" // ")[0] for n in names})
+    missing = [n for n in want if n not in cards]
+    to_fetch = want if refresh_prices else missing
+    for i in range(0, len(to_fetch), 75):
+        batch = to_fetch[i:i + 75]
+        for c in _scryfall_collection(batch):
             cards[c["name"].split(" // ")[0]] = c
-    if missing:
+        if i + 75 < len(to_fetch):
+            __import__("time").sleep(0.12)
+    if to_fetch:
         os.makedirs(os.path.dirname(CACHE), exist_ok=True)
         json.dump(cards, open(CACHE, "w"))
     return cards
+
+
+def _money(v):
+    if v is None or v == "":
+        return None
+    try:
+        return round(float(v), 2)
+    except (TypeError, ValueError):
+        return None
 
 
 def card_info(sf):
@@ -79,12 +98,18 @@ def card_info(sf):
     cost = sf.get("mana_cost") or front.get("mana_cost") or ""
     if faces and sf.get("layout") in ("adventure", "split", "omen", "prepare") and not sf.get("mana_cost"):
         cost = " // ".join(f.get("mana_cost", "") for f in faces)
+    prices = sf.get("prices") or {}
     return {
         "manaCost": cost, "cmc": sf.get("cmc", 0), "typeLine": tl, "type": ctype, "oracle": oracle,
         "colorIdentity": sf.get("color_identity", []), "image": img, "scryfall": sf.get("scryfall_uri"),
         "legal": sf.get("legalities", {}).get("commander"),
         # Lista oficial WotC 14/12/2026 tem prioridade sobre o flag do Scryfall
         "gameChanger": B.is_game_changer(sf.get("name") or ""),
+        "priceUsd": _money(prices.get("usd")),
+        "priceEur": _money(prices.get("eur")),
+        "priceTix": _money(prices.get("tix")),
+        "rarity": sf.get("rarity"),
+        "setCode": sf.get("set"),
     }
 
 
@@ -112,6 +137,60 @@ def stats(entries):
     return {"total": total, "lands": lands, "nonland": nonland, "avgMv": round(mv / nonland, 2) if nonland else 0,
             "curve": [curve[i] for i in range(8)], "types": {t: types[t] for t in TYPE_ORDER if types[t]},
             "roles": dict(roles), "pips": {c: pip[c] for c in "WUBRG" if pip[c]}}
+
+
+def cost_stats(entries, top_n=12):
+    """Preços Scryfall (USD/EUR de edição padrão do cache). Não inclui frete/impostos."""
+    usd = eur = 0.0
+    priced = unpriced = 0
+    lines = []
+    buckets = {"0-1": 0, "1-5": 0, "5-15": 0, "15-40": 0, "40+": 0, "sem_preco": 0}
+    for e in entries:
+        q = e.get("qty", 1)
+        pu, pe = e.get("priceUsd"), e.get("priceEur")
+        if pu is None and pe is None:
+            unpriced += q
+            buckets["sem_preco"] += q
+            continue
+        priced += q
+        line_usd = (pu or 0) * q
+        line_eur = (pe or 0) * q
+        usd += line_usd
+        eur += line_eur
+        unit = pu if pu is not None else pe or 0
+        if unit < 1:
+            buckets["0-1"] += q
+        elif unit < 5:
+            buckets["1-5"] += q
+        elif unit < 15:
+            buckets["5-15"] += q
+        elif unit < 40:
+            buckets["15-40"] += q
+        else:
+            buckets["40+"] += q
+        lines.append({
+            "name": e["name"], "qty": q,
+            "priceUsd": pu, "priceEur": pe,
+            "lineUsd": round(line_usd, 2) if pu is not None else None,
+            "lineEur": round(line_eur, 2) if pe is not None else None,
+            "commander": bool(e.get("commander")),
+            "gameChanger": bool(e.get("gameChanger")),
+        })
+    lines.sort(key=lambda x: (-(x["lineUsd"] or x["lineEur"] or 0), x["name"]))
+    top = lines[:top_n]
+    share_top5 = round(100 * sum((x["lineUsd"] or 0) for x in lines[:5]) / usd, 1) if usd else 0
+    return {
+        "currency": "USD",
+        "totalUsd": round(usd, 2),
+        "totalEur": round(eur, 2),
+        "avgUsd": round(usd / priced, 2) if priced else 0,
+        "priced": priced,
+        "unpriced": unpriced,
+        "buckets": buckets,
+        "top": top,
+        "top5SharePct": share_top5,
+        "source": "Scryfall prices.usd / prices.eur (edição do cache)",
+    }
 
 
 def main():
@@ -168,6 +247,7 @@ def main():
         )
         # Bracket oficial recalculado; nota textual do módulo permanece como justificativa humana
         gcs_names = [g["name"] for g in official["gameChangers"]]
+        costs = cost_stats(entries)
         out_decks.append({
             **deck,
             "bracket": str(official["bracket"]),
@@ -180,6 +260,7 @@ def main():
             "officialBracket": official,
             "cards": entries,
             "stats": stats(entries),
+            "costs": costs,
             "colorIdentity": sorted(cmd_ci, key="WUBRG".index),
         })
 
@@ -205,6 +286,8 @@ def main():
         # Qualidade técnica vs experiência de mesa (dois eixos independentes)
         d["technicalQuality"] = d["overall"]
         d["experienceBracket"] = d["bracket"]
+        d["costUsd"] = d["costs"]["totalUsd"]
+        d["costEur"] = d["costs"]["totalEur"]
 
     # --- Recomendações: validar operações contra as listas e o fluxo de cópias ---
     ids = {d["id"] for d in out_decks}
@@ -333,6 +416,20 @@ def main():
     arch_cfg_path = os.path.join(ROOT, "archidekt.config.json")
     archidekt = json.load(open(arch_cfg_path, encoding="utf-8")) if os.path.exists(arch_cfg_path) else None
 
+    # Custo da coleção (soma dos decks; cartas repetidas entre decks contam de novo — cópias físicas distintas)
+    by_cost = sorted(out_decks, key=lambda d: -d["costs"]["totalUsd"])
+    collection_costs = {
+        "totalUsd": round(sum(d["costs"]["totalUsd"] for d in out_decks), 2),
+        "totalEur": round(sum(d["costs"]["totalEur"] for d in out_decks), 2),
+        "priced": sum(d["costs"]["priced"] for d in out_decks),
+        "unpriced": sum(d["costs"]["unpriced"] for d in out_decks),
+        "avgDeckUsd": round(sum(d["costs"]["totalUsd"] for d in out_decks) / len(out_decks), 2) if out_decks else 0,
+        "mostExpensive": [{"id": d["id"], "totalUsd": d["costs"]["totalUsd"], "totalEur": d["costs"]["totalEur"]} for d in by_cost[:3]],
+        "cheapest": [{"id": d["id"], "totalUsd": d["costs"]["totalUsd"], "totalEur": d["costs"]["totalEur"]} for d in sorted(out_decks, key=lambda d: d["costs"]["totalUsd"])[:3]],
+        "source": "Scryfall (USD/EUR). Snapshot na geração do build. Não inclui frete, impostos nem foil.",
+        "asOf": __import__("datetime").date.today().isoformat(),
+    }
+
     data = {
         "app": "MTG DECK LAB",
         "generated": __import__("datetime").date.today().isoformat(),
@@ -343,6 +440,7 @@ def main():
             "gameChangerCount": len(B.GAME_CHANGERS),
         },
         "archidekt": archidekt,
+        "collectionCosts": collection_costs,
         "classes": common.CLASSES, "roles": common.ROLES, "scoreKeys": SCORE_KEYS, "typeOrder": TYPE_ORDER,
         "deckNames": R.DECK_NAMES, "decks": out_decks, "recs": R.RECS, "keep": R.KEEP, "global": R.GLOBAL,
     }
@@ -363,7 +461,7 @@ def main():
     print(f"OK — {len(out_decks)} decks, {sum(d['stats']['total'] for d in out_decks)} cartas, {len(R.RECS)} recomendações.")
     for d in out_decks:
         s = d["stats"]
-        print(f"  {d['id']:<11} {s['total']}c | B{d['bracket']} {d['bracketName']:<13} | nota {d['overall']} | GC {d['gameChangers']}")
+        print(f"  {d['id']:<11} {s['total']}c | B{d['bracket']} {d['bracketName']:<13} | ${d['costs']['totalUsd']:<8} | nota {d['overall']} | GC {d['gameChangers']}")
 
 
 if __name__ == "__main__":

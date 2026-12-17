@@ -12,6 +12,7 @@
 - **Permanent Fast Mana (GC):** 0
 - **Combos de duas cartas:** não
 - **Qualidade técnica (média dos 8):** 7,12/10 · **Ameaça:** 5,4/10 · **Poder (auxiliar):** 6,5/10
+- **Custo estimado (Scryfall):** USD 195,48 · EUR 149,55 · mais caras: The Ozolith ($59,88), Shadowspear ($32,09), Bear Umbra ($12,96), Stensian Sanguinist // Exsanguinate ($7,32), Ozolith, the Shattered Spire ($6,27)
 
 O deck mais original e sinérgico da coleção. Skullbriar mantém os marcadores ao trocar de zona, exceto para mão e grimório. Isso inclui cemitério, exílio e zona de comando, então destruição, exílio e sacrifício não zeram o progresso. O deck amplia os marcadores (Hardened Scales, Kami of Whispered Hopes, Ozolith, the Shattered Spire, Cursed Wombat, Stalwart Successor, Hydra's Growth, Aetheric Amplifier) e fecha com Triumph of the Hordes (infect). O problema estrutural é sério e fácil de corrigir: a base de mana está invertida (10 Forests contra 18 Swamps num deck com 43 símbolos verdes e 33 pretos). Também tem 101 cartas e Formidable Commons sempre entra virado.
 

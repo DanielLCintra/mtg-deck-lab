@@ -8,17 +8,17 @@ A coleção tem 9 decks com identidades claras. Os 6 originais e o de Elementais
 
 Três eixos independentes: (1) Qualidade técnica / construção — o deck está bem feito? (2) Commander Bracket oficial WotC (14/12/2026) — que experiência de mesa ele representa? (3) Ameaça/poder — quão perigoso é na prática. Um deck Bracket 2 pode ter construção excelente; um mal construído pode carregar cartas de Bracket 4.
 
-| # | Deck | Sinergia | Consistência | Eficiência | Velocidade | Interação | Resiliência | Potencial de vitória | Originalidade | Construção | Bracket oficial | Ameaça |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Esper FF (Y'shtola) | 7 | 8 | 8 | 5 | 9 | 8 | 6 | 7 | **7,25** | Bracket 3 — Clash | 6 |
-| 2 | Golgari (Skullbriar) | 9 | 5 | 7 | 7 | 6 | 7 | 7 | 9 | **7,12** | Bracket 2 — Battlecruiser | 5,4 |
-| 3 | Mono-preto (Sheoldred) | 6 | 7 | 8 | 6 | 8 | 7 | 8 | 6 | **7** | Bracket 4 — High-Power | 7,27 |
-| 4 | Vampiros (Edgar) | 8 | 7 | 7 | 7 | 6 | 6 | 8 | 6 | **6,88** | Bracket 4 — High-Power | 7,22 |
-| 5 | Quarteto Fantástico | 8 | 7 | 6 | 5 | 6 | 6 | 6 | 8 | **6,5** | Bracket 2 — Battlecruiser | 4,85 |
-| 6 | Anjos (Giada) | 8 | 7 | 6 | 5 | 6 | 5 | 6 | 6 | **6,12** | Bracket 2 — Battlecruiser | 4,65 |
-| 7 | Elementais (Ashling) | 8 | 5 | 6 | 5 | 5 | 5 | 7 | 8 | **6,12** | Bracket 2 — Battlecruiser | 5,1 |
-| 8 | Jeskai Convoke (Kasla) | 7 | 6 | 6 | 6 | 6 | 5 | 6 | 5 | **5,88** | Bracket 2 — Battlecruiser | 4,8 |
-| 9 | Mono-verde (Ghalta) | 7 | 7 | 6 | 6 | 4 | 4 | 6 | 5 | **5,62** | Bracket 2 — Battlecruiser | 4,6 |
+| # | Deck | Sinergia | Consistência | Eficiência | Velocidade | Interação | Resiliência | Potencial de vitória | Originalidade | Construção | Bracket oficial | Ameaça | USD |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Esper FF (Y'shtola) | 7 | 8 | 8 | 5 | 9 | 8 | 6 | 7 | **7,25** | Bracket 3 — Clash | 6 | 461,39 |
+| 2 | Golgari (Skullbriar) | 9 | 5 | 7 | 7 | 6 | 7 | 7 | 9 | **7,12** | Bracket 2 — Battlecruiser | 5,4 | 195,48 |
+| 3 | Mono-preto (Sheoldred) | 6 | 7 | 8 | 6 | 8 | 7 | 8 | 6 | **7** | Bracket 4 — High-Power | 7,27 | 765,17 |
+| 4 | Vampiros (Edgar) | 8 | 7 | 7 | 7 | 6 | 6 | 8 | 6 | **6,88** | Bracket 4 — High-Power | 7,22 | 424,15 |
+| 5 | Quarteto Fantástico | 8 | 7 | 6 | 5 | 6 | 6 | 6 | 8 | **6,5** | Bracket 2 — Battlecruiser | 4,85 | 68,77 |
+| 6 | Anjos (Giada) | 8 | 7 | 6 | 5 | 6 | 5 | 6 | 6 | **6,12** | Bracket 2 — Battlecruiser | 4,65 | 118,57 |
+| 7 | Elementais (Ashling) | 8 | 5 | 6 | 5 | 5 | 5 | 7 | 8 | **6,12** | Bracket 2 — Battlecruiser | 5,1 | 81,97 |
+| 8 | Jeskai Convoke (Kasla) | 7 | 6 | 6 | 6 | 6 | 5 | 6 | 5 | **5,88** | Bracket 2 — Battlecruiser | 4,8 | 79,66 |
+| 9 | Mono-verde (Ghalta) | 7 | 7 | 6 | 6 | 4 | 4 | 6 | 5 | **5,62** | Bracket 2 — Battlecruiser | 4,6 | 69,28 |
 
 ## Critérios
 
@@ -36,6 +36,23 @@ Três eixos independentes: (1) Qualidade técnica / construção — o deck est�
 Fonte: [Commander Brackets Beta Update – December 14, 2026](https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026) (2026-12-14).
 
 Qualidade técnica e Bracket oficial são eixos independentes.
+
+## Custos (Scryfall)
+
+- **Coleção:** USD 2264,44 · EUR 1865,16 · média 251,6/deck
+- **Fonte:** Scryfall (USD/EUR). Snapshot na geração do build. Não inclui frete, impostos nem foil. (2026-12-17)
+
+| Deck | USD | EUR | Top carta |
+|---|---:|---:|---|
+| Mono-preto (Sheoldred) | 765,17 | 587,35 | Sheoldred, the Apocalypse (117,51) |
+| Esper FF (Y'shtola) | 461,39 | 404,98 | Sheoldred, the Apocalypse (117,51) |
+| Vampiros (Edgar) | 424,15 | 342,36 | Elspeth, Storm Slayer (54,87) |
+| Golgari (Skullbriar) | 195,48 | 149,55 | The Ozolith (59,88) |
+| Anjos (Giada) | 118,57 | 112,96 | Resplendent Angel (11,86) |
+| Elementais (Ashling) | 81,97 | 81,63 | Bloom Tender (15) |
+| Jeskai Convoke (Kasla) | 79,66 | 70,03 | Nesting Dovehawk (21,55) |
+| Mono-verde (Ghalta) | 69,28 | 54,01 | Cultivator Colossus (5,7) |
+| Quarteto Fantástico | 68,77 | 62,29 | Clever Concealment (6,13) |
 
 ## Diversidade
 
