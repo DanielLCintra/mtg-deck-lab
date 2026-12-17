@@ -24,6 +24,10 @@ const PKG_LABEL = { ramp: "Ramp", compra: "Compra", tutor: "Tutor", remocao: "Re
 const PKG_SHOW = ["ramp", "compra", "remocao", "wipe", "counter", "protecao", "finalizador", "stax", "tutor"];
 const BRACKET_META = (D.brackets && D.brackets.levels) || {};
 const BRACKET_SRC = (D.brackets && D.brackets.source) || {};
+const ARCH = D.archidekt || null;
+const LS_SYNC = "mtgdecklab.archidektSync.v1";
+let syncBusy = false;
+let lastSyncPayload = null;
 
 /* ---------- utilidades ---------- */
 const h = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -269,6 +273,111 @@ function packageMatrix() {
     </tbody></table></div>`;
 }
 
+/* ---------- Archidekt sync ---------- */
+function toast(msg, kind) {
+  const el = document.getElementById("toast");
+  if (!el) return;
+  el.hidden = false;
+  el.className = "toast show" + (kind ? " " + kind : "");
+  el.textContent = msg;
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { el.hidden = true; el.classList.remove("show"); }, 4200);
+}
+function archEntry(deckId) {
+  return (ARCH && ARCH.decks || []).find(d => d.id === deckId) || null;
+}
+function currentsPayload(ids) {
+  const out = {};
+  (ids || DECKS.map(d => d.id)).forEach(id => {
+    const d = BY_ID[id];
+    if (d) out[id] = d.cards.map(c => ({ name: c.name, qty: c.qty }));
+  });
+  return out;
+}
+function downloadTxt(filename, lines) {
+  const blob = new Blob([lines.join("\n") + "\n"], { type: "text/plain" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function syncResultHtml(data) {
+  const rows = (data.results || []).map(r => {
+    const d = r.diff || {};
+    const status = d.changed
+      ? `<span class="prio prio-Média">+${(d.added || []).length} / −${(d.removed || []).length} / qty ${(d.qtyChanged || []).length}</span>`
+      : `<span class="prio" style="background:#163222;color:#7fdcaa">igual</span>`;
+    const bits = [];
+    (d.added || []).slice(0, 6).forEach(c => bits.push(`<li class="tag-add">+ ${c.qty} ${h(c.name)}</li>`));
+    (d.removed || []).slice(0, 6).forEach(c => bits.push(`<li class="tag-rem">− ${c.qty} ${h(c.name)}</li>`));
+    (d.qtyChanged || []).slice(0, 4).forEach(c => bits.push(`<li class="muted">${h(c.name)}: ${c.from}→${c.to}</li>`));
+    const more = (d.added || []).length + (d.removed || []).length + (d.qtyChanged || []).length - bits.length;
+    return `<div class="sync-row">
+      <div class="sync-row-head">
+        <b>${h(deckName(r.id))}</b> ${status}
+        <span class="muted small">${r.currentTotal || "?"} → <b>${r.total}</b> cartas · Archidekt #${r.archidektId}</span>
+      </div>
+      ${bits.length ? `<ul class="list sync-diff">${bits.join("")}${more > 0 ? `<li class="muted">+${more} outras…</li>` : ""}</ul>` : `<p class="muted small">Sem diferenças em relação à auditoria atual.</p>`}
+      <div class="sync-row-actions">
+        <button class="btn" data-sync-dl="${h(r.id)}">Baixar .txt</button>
+        <a class="btn" href="https://archidekt.com/decks/${r.archidektId}" target="_blank" rel="noopener">Abrir no Archidekt</a>
+      </div>
+    </div>`;
+  }).join("");
+  const persistNote = data.persisted
+    ? (data.persisted.ok
+      ? `<div class="alert ok">Listas gravadas no GitHub (${h(data.persisted.repo)}). Faça redeploy / aguarde o deploy automático para atualizar a auditoria completa.</div>`
+      : `<div class="alert warn">Não foi possível gravar no GitHub: ${h(data.persisted.error)}</div>`)
+    : (data.canPersist
+      ? `<p class="small muted">Para gravar os .txt no repositório, use <b>Salvar no GitHub</b>.</p>`
+      : `<p class="small muted">Para persistir no repo a partir do app, configure a env <code>GITHUB_TOKEN</code> na Vercel. Enquanto isso, baixe os .txt ou rode <code>python3 scripts/sync_archidekt.py --rebuild</code> localmente.</p>`);
+  return `<div class="sync-modal">
+    <h2>Sync Archidekt</h2>
+    <p class="muted small">@${h(data.username || (ARCH && ARCH.username) || "—")} · ${h(data.syncedAt || "")}${data.folderUrl ? ` · <a href="${h(data.folderUrl)}" target="_blank" rel="noopener">pasta</a>` : ""}</p>
+    ${persistNote}
+    <div class="sync-list">${rows}</div>
+    <div class="decide" style="margin-top:14px">
+      ${data.canPersist && !(data.persisted && data.persisted.ok) ? `<button class="btn primary" data-sync-persist>Salvar no GitHub</button>` : ""}
+      <button class="btn" data-close>Fechar</button>
+    </div>
+  </div>`;
+}
+function showSyncModal(data) {
+  lastSyncPayload = data;
+  try { localStorage.setItem(LS_SYNC, JSON.stringify({ at: data.syncedAt, results: data.results })); } catch (e) { /* ignore */ }
+  document.getElementById("modal-body").innerHTML = syncResultHtml(data);
+  document.getElementById("modal").hidden = false;
+}
+async function runArchidektSync({ deckId = null, all = false, persist = false } = {}) {
+  if (syncBusy) { toast("Sync já em andamento…", "warn"); return; }
+  if (!ARCH || !(ARCH.decks || []).length) {
+    toast("Config Archidekt ausente no build.", "bad");
+    return;
+  }
+  syncBusy = true;
+  document.querySelectorAll("[data-sync-all],[data-sync-deck]").forEach(b => b.classList.add("syncing"));
+  toast(all ? "Sincronizando todos os decks…" : `Sincronizando ${deckName(deckId)}…`);
+  const ids = all ? DECKS.map(d => d.id) : [deckId];
+  try {
+    const res = await fetch("/api/sync", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ all: !!all, deck: deckId || undefined, persist: !!persist, currents: currentsPayload(ids) }),
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    const changed = (data.results || []).filter(r => r.diff && r.diff.changed).length;
+    toast(changed ? `${changed} deck(s) com diferenças` : "Tudo igual ao Archidekt", changed ? "warn" : "ok");
+    showSyncModal(data);
+  } catch (e) {
+    toast("Falha no sync: " + (e.message || e), "bad");
+  } finally {
+    syncBusy = false;
+    document.querySelectorAll("[data-sync-all],[data-sync-deck]").forEach(b => b.classList.remove("syncing"));
+  }
+}
+
 /* ---------- páginas ---------- */
 function pageDashboard() {
   if (!state.rankBy) state.rankBy = "threat";
@@ -307,6 +416,7 @@ function pageDashboard() {
         </div>
         <div class="dash-hero-actions">
           <a class="btn primary" href="#/otimizacao">Abrir otimização</a>
+          <button type="button" class="btn" data-sync-all title="Buscar listas atuais no Archidekt">↻ Sync Archidekt</button>
           <a class="btn" href="#/biblioteca">Biblioteca</a>
           <div class="dash-progress" title="${decided} de ${RECS.length} recomendações com decisão">
             <span>Decisões</span>
@@ -314,6 +424,7 @@ function pageDashboard() {
             <span>${decided}/${RECS.length}</span>
           </div>
         </div>
+        ${ARCH ? `<p class="small muted" style="margin:10px 0 0">Fonte das listas: <a href="${h(ARCH.folderUrl || "https://archidekt.com/u/" + ARCH.username)}" target="_blank" rel="noopener">Archidekt @${h(ARCH.username)}</a></p>` : ""}
       </div>
       <div class="dash-hero-art" aria-label="Comandantes da coleção">
         ${featured.map((d, i) => `
@@ -467,7 +578,12 @@ function pageDeck(id, tab) {
         </div>
         <p class="small"><b>Como vence:</b> ${h((d.strategy.wincons || []).join(" · "))}</p>
         <p>${h(d.summary)}</p>
-        <p class="small muted"><b>Veredito:</b> ${h(d.verdict)}</p></div></div>
+        <p class="small muted"><b>Veredito:</b> ${h(d.verdict)}</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          ${archEntry(d.id) ? `<button type="button" class="btn" data-sync-deck="${d.id}">↻ Sync este deck</button>
+          <a class="btn" href="https://archidekt.com/decks/${archEntry(d.id).archidektId}" target="_blank" rel="noopener">Archidekt</a>` : `<span class="chip">Sem mapeamento Archidekt</span>`}
+        </div>
+      </div></div>
     <div class="tabs" role="tablist">${DECK_TABS.map(([k, l]) => `<button role="tab" class="${k === tab ? "on" : ""}" data-go="#/deck/${id}/${k}">${l}</button>`).join("")}</div>
     ${body}`;
 }
@@ -759,6 +875,20 @@ document.addEventListener("click", ev => {
   const ex = t.closest("[data-export]");
   if (ex) { const m = localStorage.getItem(LS_MODE) || "proposta"; exportList(BY_ID[ex.dataset.export], computeFinal(m).res[ex.dataset.export].cards); return; }
   if (t.closest("[data-cleardec]")) { if (confirm("Apagar todas as suas decisões salvas neste navegador?")) { DEC = {}; try { localStorage.removeItem(LS_KEY); } catch (e) { /* ignore */ } render(true); } }
+  if (t.closest("[data-sync-all]")) { runArchidektSync({ all: true }); return; }
+  const syncOne = t.closest("[data-sync-deck]");
+  if (syncOne) { runArchidektSync({ deckId: syncOne.dataset.syncDeck }); return; }
+  if (t.closest("[data-sync-persist]")) {
+    const ids = (lastSyncPayload && lastSyncPayload.results || []).map(r => r.id);
+    runArchidektSync({ all: ids.length !== 1, deckId: ids.length === 1 ? ids[0] : null, persist: true });
+    return;
+  }
+  const dl = t.closest("[data-sync-dl]");
+  if (dl && lastSyncPayload) {
+    const r = (lastSyncPayload.results || []).find(x => x.id === dl.dataset.syncDl);
+    if (r) downloadTxt(r.file || (r.id + ".txt"), r.lines || []);
+    return;
+  }
 });
 document.addEventListener("keydown", ev => {
   if (ev.key === "Escape") closeModal();

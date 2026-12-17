@@ -330,6 +330,9 @@ def main():
             print(" -", e)
         sys.exit(1)
 
+    arch_cfg_path = os.path.join(ROOT, "archidekt.config.json")
+    archidekt = json.load(open(arch_cfg_path, encoding="utf-8")) if os.path.exists(arch_cfg_path) else None
+
     data = {
         "app": "MTG DECK LAB",
         "generated": __import__("datetime").date.today().isoformat(),
@@ -339,6 +342,7 @@ def main():
             "categories": {k: list(v) for k, v in B.CATEGORIES.items()},
             "gameChangerCount": len(B.GAME_CHANGERS),
         },
+        "archidekt": archidekt,
         "classes": common.CLASSES, "roles": common.ROLES, "scoreKeys": SCORE_KEYS, "typeOrder": TYPE_ORDER,
         "deckNames": R.DECK_NAMES, "decks": out_decks, "recs": R.RECS, "keep": R.KEEP, "global": R.GLOBAL,
     }

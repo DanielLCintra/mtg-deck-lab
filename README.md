@@ -28,7 +28,12 @@ python3 scripts/sync_archidekt.py --discover
 python3 scripts/sync_archidekt.py --rebuild
 ```
 
-Na Vercel, o proxy de leitura fica em `/api/archidekt?deck=ID` ou `/api/archidekt?user=USERNAME` (a API do Archidekt bloqueia CORS no browser).
+Na Vercel:
+- Proxy de leitura: `/api/archidekt?deck=ID` ou `/api/archidekt?user=USERNAME`
+- Sync (usado pelos botões do dashboard): `POST /api/sync` com `{ "all": true }` ou `{ "deck": "giada" }`
+- Opcional: env `GITHUB_TOKEN` (repo scope) + `GITHUB_REPO=DanielLCintra/mtg-deck-lab` para o botão **Salvar no GitHub** gravar os `.txt` no repositório
+
+No app: **↻ Sync Archidekt** no dashboard (todos) ou **↻ Sync este deck** na página do deck.
 
 ## Deploy
 
